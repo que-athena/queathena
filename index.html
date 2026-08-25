@@ -49,8 +49,27 @@
 
   /* ── HERO ── */
   .hero {
+    position: relative;
     padding: 88px 0 96px;
     border-bottom: 1px solid rgba(184,178,168,0.18);
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100vw;
+    height: calc(100% + 60px);
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse 80% 60% at 30% 20%, rgba(222,218,211,0.045), transparent 60%),
+      radial-gradient(ellipse 70% 50% at 75% 40%, rgba(58,55,51,0.22), transparent 60%),
+      radial-gradient(circle at 60% 75%, rgba(122,98,66,0.035), transparent 55%),
+      linear-gradient(160deg, rgba(87,83,77,0) 0%, rgba(58,55,51,0.18) 100%);
+    opacity: 0.9;
   }
 
   .statement {
