@@ -1,1 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CueShip Montego Bay — Relaunch Proposal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* Warm brand palette — deep green, gold, cream, charcoal */
+    --hold: #f7f4ec;          /* page: warm cream */
+    --hold-2: #ffffff;        /* raised panel: white */
+    --sea: #1f5140;           /* deep green band */
+    --steel: #5a6a5f;         /* muted green-grey body text on light */
+    --kraft: #a87f2e;         /* gold, readable on cream */
+    --kraft-dim: #b08f4a;     /* gold label on light */
+    --paper: #22201c;         /* primary text: charcoal (name kept for reuse) */
+    --cleared: #1f5140;       /* primary green (buttons/accents) */
+    --cleared-bright: #2f7a5c;/* brighter green accent */
+    --alert: #b5552f;         /* warm terracotta — the wound */
+    --line: rgba(31,81,64,0.14);
+    --line-strong: rgba(31,81,64,0.26);
 
+    /* dark-context tokens for the green hero/read/price bands */
+    --on-dark: #f4f1e8;       /* cream text on green */
+    --on-dark-soft: #cdd8ce;  /* muted cream on green */
+    --gold-soft: #e6c980;     /* soft gold for eyebrows on green */
+    --sand: #efe9db;          /* warm sand for callout blocks */
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--hold);
+    color: #22201c;
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  .wrap { max-width: 940px; margin: 0 auto; padding: 0 32px; }
+
+  .mono {
+    font-family: 'IBM Plex Mono', monospace;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+  }
+
+  .eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--kraft-dim);
+  }
+
+  /* ============ MANIFEST BAR (top) ============ */
+  .manifest-bar {
+    border-bottom: 3px solid var(--kraft);
+    background: var(--sea);
+  }
+  .manifest-bar .wrap {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 18px;
+    padding-bottom: 18px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .brand-lockup {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+  }
+  .brand-lockup .name {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 19px;
+    letter-spacing: 0.01em;
+    color: var(--on-dark);
+  }
+  .brand-lockup .loc {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--cleared-bright);
+  }
+  .manifest-ref {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: var(--gold-soft);
+    text-transform: uppercase;
+  }
+
+  /* ============ HERO — THE WOUND ============ */
+  .hero { padding: 84px 0 72px; position: relative; background: var(--sea); }
+
+  .hero::after {
+    content: "";
+    position: absolute;
+    bottom: 0; left: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, var(--kraft) 0%, var(--gold-soft) 100%);
+  }
+
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 82% 10%, rgba(230,201,128,0.10), transparent 70%),
+      radial-gradient(ellipse 50% 40% at 8% 95%, rgba(181,85,47,0.10), transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero .wrap { position: relative; }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 30px;
+  }
+  .hero-tag .eyebrow { color: var(--gold-soft); }
+  .hero-tag .dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--alert);
+    box-shadow: 0 0 0 4px rgba(197,107,87,0.18);
+  }
+
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: clamp(38px, 6.2vw, 66px);
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+    color: var(--on-dark);
+    max-width: 15ch;
+    margin-bottom: 34px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold-soft);
+  }
+
+  .hero-sub {
+    font-size: 18px;
+    font-weight: 300;
+    line-height: 1.7;
+    color: var(--on-dark-soft);
+    max-width: 54ch;
+  }
+  .hero-sub strong { color: var(--on-dark); font-weight: 600; }
+
+  /* ============ THE REVIEWS — evidence ============ */
+  .evidence { padding: 24px 0 64px; }
+
+  .evidence-head {
+    margin-bottom: 34px;
+    max-width: 60ch;
+  }
+  .evidence-head .eyebrow { display: block; margin-bottom: 16px; }
+  .evidence-head p {
+    font-size: 16px;
+    color: var(--steel);
+    line-height: 1.7;
+  }
+  .evidence-head p strong { color: var(--paper); font-weight: 500; }
+
+  .review-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+  .review {
+    background: var(--hold-2);
+    padding: 26px 24px 24px;
+    display: flex;
+    flex-direction: column;
+  }
+  .review .stars {
+    font-family: 'IBM Plex Mono', monospace;
+    color: var(--alert);
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    margin-bottom: 14px;
+  }
+  .review .quote {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-style: italic;
+    font-size: 15.5px;
+    line-height: 1.55;
+    color: var(--paper);
+    flex: 1;
+  }
+  .review .meta {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+    color: var(--kraft-dim);
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    text-transform: uppercase;
+  }
+
+  .evidence-note {
+    margin-top: 26px;
+    font-size: 15px;
+    color: var(--steel);
+    line-height: 1.75;
+    max-width: 66ch;
+  }
+  .evidence-note strong { color: var(--kraft); font-weight: 500; }
+
+  /* ============ THE READ / DIAGNOSIS ============ */
+  .read {
+    background: var(--sea);
+    border-top: 4px solid var(--kraft);
+    border-bottom: 4px solid var(--kraft);
+    padding: 76px 0;
+  }
+  .read .eyebrow { display:block; margin-bottom: 22px; color: var(--gold-soft); }
+  .read h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: clamp(27px, 3.8vw, 40px);
+    line-height: 1.18;
+    letter-spacing: -0.01em;
+    color: var(--on-dark);
+    max-width: 22ch;
+    margin-bottom: 30px;
+  }
+  .read h2 em { font-style: italic; color: var(--gold-soft); }
+  .read-body {
+    max-width: 62ch;
+  }
+  .read-body p {
+    font-size: 16px;
+    color: var(--on-dark-soft);
+    line-height: 1.8;
+    margin-bottom: 20px;
+  }
+  .read-body p:last-child { margin-bottom: 0; }
+  .read-body strong { color: var(--on-dark); font-weight: 600; }
+
+  .split {
+    margin-top: 44px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+  .split-cell { background: var(--hold); padding: 28px 26px; }
+  .split-cell .label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .split-cell.mandeville .label { color: var(--alert); }
+  .split-cell.montego .label { color: var(--cleared-bright); }
+  .split-cell .txt {
+    font-size: 15px;
+    color: var(--paper);
+    line-height: 1.6;
+  }
+  .split-cell .txt span { color: var(--steel); }
+
+  /* ============ WHAT WE BUILD — the manifest ============ */
+  .build { padding: 80px 0 64px; }
+  .build .eyebrow { display:block; margin-bottom: 20px; }
+  .build h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: clamp(28px, 4vw, 44px);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    color: var(--paper);
+    margin-bottom: 16px;
+  }
+  .build h2 em { font-style: italic; color: var(--kraft); }
+  .build-intro {
+    font-size: 16.5px;
+    color: var(--steel);
+    line-height: 1.75;
+    max-width: 58ch;
+    margin-bottom: 48px;
+  }
+  .build-intro strong { color: var(--paper); font-weight: 500; }
+
+  .line-item {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 0;
+    border-top: 1px solid var(--line);
+    padding: 28px 0;
+    align-items: start;
+  }
+  .line-item:last-of-type { border-bottom: 1px solid var(--line); }
+  .line-item .num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    color: var(--cleared);
+    padding-top: 3px;
+    letter-spacing: 0.05em;
+  }
+  .line-item .li-body h3 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 21px;
+    color: var(--paper);
+    margin-bottom: 8px;
+    letter-spacing: -0.005em;
+  }
+  .line-item .li-body p {
+    font-size: 15px;
+    color: var(--steel);
+    line-height: 1.7;
+    max-width: 62ch;
+  }
+  .line-item .li-body p strong { color: var(--kraft); font-weight: 500; }
+
+  .included-tag {
+    display: inline-block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--cleared-bright);
+    border: 1px solid rgba(78,162,122,0.4);
+    border-radius: 2px;
+    padding: 3px 9px;
+    margin-top: 12px;
+  }
+
+  /* ============ PRICE — the clearance ============ */
+  .price {
+    background: var(--sea);
+    border-top: 4px solid var(--kraft);
+    padding: 78px 0;
+  }
+  .price .eyebrow { display:block; margin-bottom: 24px; color: var(--gold-soft); }
+  .price-card {
+    background: #ffffff;
+    color: #22201c;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.28);
+  }
+  .price-top {
+    padding: 40px 40px 34px;
+    border-bottom: 1px dashed rgba(16,32,31,0.22);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .price-top .pt-left h3 {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 26px;
+    color: var(--sea);
+    margin-bottom: 6px;
+  }
+  .price-top .pt-left p {
+    font-size: 14px;
+    color: #4a5f5b;
+    max-width: 40ch;
+    line-height: 1.55;
+  }
+  .price-top .pt-right {
+    text-align: right;
+  }
+  .price-top .pt-right .fig {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 46px;
+    line-height: 1;
+    color: var(--sea);
+  }
+  .price-top .pt-right .fignote {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: #6a7d79;
+    text-transform: uppercase;
+    margin-top: 8px;
+  }
+
+  .schedule { padding: 8px 40px 16px; }
+  .sched-row {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 16px;
+    align-items: center;
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(16,32,31,0.10);
+  }
+  .sched-row:last-child { border-bottom: none; }
+  .sched-when {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--sea);
+    background: rgba(31,74,69,0.08);
+    padding: 5px 10px;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+  .sched-what {
+    font-size: 14.5px;
+    color: #33413e;
+  }
+  .sched-amt {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 19px;
+    color: var(--sea);
+    white-space: nowrap;
+  }
+  .price-foot {
+    background: rgba(16,32,31,0.04);
+    padding: 22px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    border-top: 1px dashed rgba(16,32,31,0.22);
+  }
+  .price-foot .pf-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #4a5f5b;
+  }
+  .price-foot .pf-total {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 24px;
+    color: var(--sea);
+  }
+  .price-context {
+    margin-top: 26px;
+    font-size: 14px;
+    color: var(--on-dark-soft);
+    line-height: 1.7;
+    max-width: 60ch;
+  }
+  .price-context strong { color: var(--gold-soft); font-weight: 600; }
+
+  /* ============ WHAT YOU OWN ============ */
+  .own { padding: 76px 0; }
+  .own .eyebrow { display:block; margin-bottom: 20px; }
+  .own h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: clamp(26px, 3.6vw, 38px);
+    color: var(--paper);
+    margin-bottom: 14px;
+    letter-spacing: -0.01em;
+  }
+  .own h2 em { font-style: italic; color: var(--cleared-bright); }
+  .own-intro {
+    font-size: 16px; color: var(--steel); line-height: 1.75;
+    max-width: 60ch; margin-bottom: 40px;
+  }
+  .own-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+  .own-cell { background: var(--hold-2); padding: 26px 24px; }
+  .own-cell .oc-head {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .own-cell.yours .oc-head { color: var(--cleared-bright); }
+  .own-cell.platform .oc-head { color: var(--kraft-dim); }
+  .own-cell ul { list-style: none; }
+  .own-cell li {
+    font-size: 14.5px;
+    color: #22201c;
+    line-height: 1.5;
+    padding: 9px 0 9px 20px;
+    position: relative;
+    border-bottom: 1px solid rgba(31,81,64,0.09);
+  }
+  .own-cell li:last-child { border-bottom: none; }
+  .own-cell li::before {
+    content: "";
+    position: absolute; left: 0; top: 15px;
+    width: 6px; height: 6px;
+  }
+  .own-cell.yours li::before { background: var(--cleared); border-radius: 50%; }
+  .own-cell.platform li::before { background: var(--kraft-dim); border-radius: 1px; }
+
+  .hosting-note {
+    margin-top: 30px;
+    background: var(--sand, #efe9db);
+    border-left: 3px solid var(--kraft);
+    padding: 22px 26px;
+    border-radius: 0 8px 8px 0;
+  }
+  .hosting-note p {
+    font-size: 15px;
+    color: #22201c;
+    line-height: 1.7;
+  }
+  .hosting-note p strong { color: var(--sea); font-weight: 600; }
+
+  /* ============ SCOPE LINE (what this is / isn't) ============ */
+  .scope {
+    border-top: 1px solid var(--line);
+    padding: 56px 0 8px;
+  }
+  .scope-inner {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 40px;
+  }
+  .scope-inner .sc-h {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--kraft-dim); margin-bottom: 14px;
+  }
+  .scope-inner p { font-size: 14.5px; color: var(--steel); line-height: 1.7; }
+  .scope-inner p strong { color: var(--paper); font-weight: 500; }
+
+  /* ============ CLOSE ============ */
+  .close { padding: 80px 0 40px; text-align: left; }
+  .close h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: clamp(30px, 4.6vw, 52px);
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    color: var(--paper);
+    max-width: 18ch;
+    margin-bottom: 26px;
+  }
+  .close h2 em { font-style: italic; color: var(--kraft); }
+  .close p {
+    font-size: 17px; color: var(--steel); line-height: 1.75;
+    max-width: 56ch; margin-bottom: 36px;
+  }
+
+  /* payment buttons */
+  .pay-head {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--kraft); margin-bottom: 16px;
+  }
+  .cta-row { display: flex; gap: 14px; flex-wrap: wrap; align-items: stretch; }
+  .cta {
+    display: inline-flex; align-items: center; gap: 12px;
+    background: var(--sea);
+    color: #f4f1e8;
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    text-decoration: none;
+    padding: 17px 30px;
+    border-radius: 8px;
+    transition: background 0.18s ease, transform 0.18s ease;
+  }
+  .cta:hover { background: var(--cleared-bright); transform: translateY(-1px); }
+  .cta.secondary {
+    background: #fff;
+    color: var(--sea);
+    border: 1.5px solid var(--sea);
+  }
+  .cta.secondary:hover { background: var(--sand); transform: translateY(-1px); }
+  .cta .arr { font-family: 'IBM Plex Mono', monospace; }
+  .cta-sub {
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    opacity: 0.85;
+    display: block;
+    margin-top: 2px;
+  }
+  .cta-inner { display: flex; flex-direction: column; line-height: 1.2; }
+  .pay-note {
+    margin-top: 20px;
+    font-size: 13.5px;
+    color: var(--steel);
+    max-width: 56ch;
+    line-height: 1.6;
+  }
+  .pay-note a { color: var(--kraft); text-decoration: none; border-bottom: 1px solid var(--line-strong); }
+
+  /* ============ FOOTER ============ */
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 40px 0 64px;
+    margin-top: 40px;
+  }
+  footer .wrap {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    flex-wrap: wrap; gap: 20px;
+  }
+  footer .sig {
+    font-size: 13px; color: var(--steel); line-height: 1.7;
+  }
+  footer .sig strong { color: var(--paper); font-weight: 500; display:block; font-size: 15px; margin-bottom: 3px; }
+  footer .ref {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--kraft-dim); text-align: right;
+  }
+
+  /* reveal animation */
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    html { scroll-behavior: auto; }
+  }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 760px) {
+    .wrap { padding: 0 22px; }
+    .hero { padding: 64px 0 48px; }
+    .review-strip { grid-template-columns: 1fr; }
+    .split { grid-template-columns: 1fr; }
+    .own-grid { grid-template-columns: 1fr; }
+    .scope-inner { grid-template-columns: 1fr; gap: 28px; }
+    .price-top { flex-direction: column; }
+    .price-top .pt-right { text-align: left; }
+    .schedule, .price-top, .price-foot { padding-left: 24px; padding-right: 24px; }
+    .sched-row { grid-template-columns: 1fr auto; }
+    .sched-when { grid-column: 1 / -1; justify-self: start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- MANIFEST BAR -->
+<div class="manifest-bar">
+  <div class="wrap">
+    <div class="brand-lockup">
+      <span class="name">CueShip</span>
+      <span class="loc">Montego Bay</span>
+    </div>
+    <div class="manifest-ref">Relaunch Proposal · Prepared for review</div>
+  </div>
+</div>
+
+<!-- HERO — THE WOUND -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-tag reveal">
+      <span class="dot"></span>
+      <span class="eyebrow">The problem, in their own words</span>
+    </div>
+    <h1 class="reveal">The package arrived. <em>Nobody told the customer.</em></h1>
+    <p class="hero-sub reveal">Not a delivery problem. Not a price problem. The boxes get to Jamaica. The rates are good. <strong>The customer just never hears from you until they've already given up.</strong> That silence is what the reviews are about, and that silence is what this build is designed to end.</p>
+  </div>
+</section>
+
+<!-- EVIDENCE -->
+<section class="evidence">
+  <div class="wrap">
+    <div class="evidence-head reveal">
+      <span class="eyebrow">What people read before they choose you</span>
+      <p>CueShip runs on referrals. Someone recommends you, then the new customer searches your name and reads this <strong>before they ever sign up.</strong> Right now, this is what they find.</p>
+    </div>
+
+    <div class="review-strip reveal">
+      <div class="review">
+        <div class="stars">★☆☆☆☆</div>
+        <div class="quote">"Been calling for weeks and it's been 3 weeks since my package delivered and it's still showing as at warehouse."</div>
+        <div class="meta">Google review · 1 yr ago</div>
+      </div>
+      <div class="review">
+        <div class="stars">★☆☆☆☆</div>
+        <div class="quote">"Communication is almost nonexistent. Whenever I reach out, I either don't get a response or receive no helpful updates."</div>
+        <div class="meta">Google review · recent</div>
+      </div>
+      <div class="review">
+        <div class="stars">★☆☆☆☆</div>
+        <div class="quote">"It took more than 2 weeks to show they received the package, and another week and a half to say it was ready for pick up."</div>
+        <div class="meta">Google review · 7 mo ago</div>
+      </div>
+    </div>
+
+    <p class="evidence-note reveal">Every complaint is the same complaint. The box was fine. The wait to <strong>hear anything</strong> is what broke the trust. A new customer reading these doesn't see a growing company. They see a risk, and they pick a competitor with cleaner reviews. That is happening quietly, every week, and no marketing spend fixes it while these are the first thing people see.</p>
+  </div>
+</section>
+
+<!-- THE READ -->
+<section class="read">
+  <div class="wrap">
+    <span class="eyebrow reveal">The read</span>
+    <h2 class="reveal">Montego Bay already works. It just <em>never turned on its own lights.</em></h2>
+    <div class="read-body">
+      <p class="reveal">The reviews above are tied to a branch that's on its way out. The Montego Bay office is the operation that actually runs, the one carried this far on word of mouth alone. It never got its own presence because it never needed one. Referrals did the work.</p>
+      <p class="reveal">That's the opportunity and the exposure in the same fact. When referrals send people to search you, they land on the wrong branch's history. <strong>The branch that works is being judged by the branch that didn't.</strong></p>
+      <p class="reveal">So this isn't a fresh start with all the risk that carries. It's turning on the lights for the location that was already open. Separate the identity, close out the old one properly, and give Montego Bay a clean front door that answers before anyone has to chase it.</p>
+    </div>
+
+    <div class="split reveal">
+      <div class="split-cell mandeville">
+        <div class="label">Mandeville · closing</div>
+        <div class="txt">Marked permanently closed on Google, <span>so its review history stays visible as a chapter that's over, not the face of the business.</span></div>
+      </div>
+      <div class="split-cell montego">
+        <div class="label">Montego Bay · flagship</div>
+        <div class="txt">Its own clean presence, its own profile, one point of contact. <span>The branch that works, finally findable as itself.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT WE BUILD -->
+<section class="build">
+  <div class="wrap">
+    <span class="eyebrow reveal">The build</span>
+    <h2 class="reveal">One clean front door for <em>the branch that works.</em></h2>
+    <p class="build-intro reveal">A clear, professional website that shows a customer exactly how CueShip works, what it costs, and how to start, with no guesswork. Built to look like the established company Montego Bay already is. Here's everything included.</p>
+
+    <div class="line-item reveal">
+      <div class="num">01</div>
+      <div class="li-body">
+        <h3>The Montego Bay website</h3>
+        <p>A clean, fast, mobile-first site that competes on clarity. How the US address works, how shipping works, what it costs, how to sign up. A customer lands and understands you in thirty seconds. No clutter, no confusion, no dead links.</p>
+        <p><strong>Plain guidance on the parts customers get wrong.</strong> A simple explanation of how Jamaican customs charges work, so the tax on arrival is never a surprise, and how to shop US stores like Amazon so shoppers skip US sales tax at checkout using their CueShip address. Clear, honest, and it saves your team from answering the same questions over and over.</p>
+      </div>
+    </div>
+
+    <div class="line-item reveal">
+      <div class="num">02</div>
+      <div class="li-body">
+        <h3>Google presence, separated and cleaned up</h3>
+        <p>Montego Bay gets its own Google Business Profile, built properly from the ground up. Mandeville is marked permanently closed. <strong>This is the single most important move</strong>, and it's done first, before anything else goes live, so that when someone searches CueShip they find the branch that delivers.</p>
+      </div>
+    </div>
+
+    <div class="line-item reveal">
+      <div class="num">03</div>
+      <div class="li-body">
+        <h3>One inbox for every customer message</h3>
+        <p>WhatsApp messages, website inquiries, and contact forms all land in one place you can see and answer from your phone, from anywhere. No customer message falls into a gap between people or branches again.</p>
+        <span class="included-tag">Included · first month</span>
+      </div>
+    </div>
+
+    <div class="line-item reveal">
+      <div class="num">04</div>
+      <div class="li-body">
+        <h3>Answers to the questions people ask over and over</h3>
+        <p>Most people asking before they buy want the same handful of answers: how it works, what it costs, where you are, how long it takes. The site answers those automatically, so a real person only has to step in when it actually matters.</p>
+        <span class="included-tag">Included · first month</span>
+      </div>
+    </div>
+
+    <div class="line-item reveal">
+      <div class="num">05</div>
+      <div class="li-body">
+        <h3>A review system that protects the new profile</h3>
+        <p>After a delivery, happy customers are pointed straight to Google. Anyone unhappy is routed privately to you first, so problems get handled in private instead of posted in public. The clean new profile fills with the good experiences Montego Bay is already delivering.</p>
+        <span class="included-tag">Included · first month</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICE -->
+<section class="price">
+  <div class="wrap">
+    <span class="eyebrow reveal">The investment</span>
+    <div class="price-card reveal">
+      <div class="price-top">
+        <div class="pt-left">
+          <h3>The Montego Bay relaunch</h3>
+          <p>Website, Google separation, and the full customer-message setup, built and delivered live.</p>
+        </div>
+        <div class="pt-right">
+          <div class="fig">$1,100</div>
+          <div class="fignote">USD · one build</div>
+        </div>
+      </div>
+
+      <div class="schedule">
+        <div class="sched-row">
+          <span class="sched-when">Day 1 · to begin</span>
+          <span class="sched-what">Deposit. Work starts, Google separation begins.</span>
+          <span class="sched-amt">$500</span>
+        </div>
+        <div class="sched-row">
+          <span class="sched-when">Weeks 1–4</span>
+          <span class="sched-what">$150 per week. Paced to how the money comes in.</span>
+          <span class="sched-amt">$150 ×4</span>
+        </div>
+      </div>
+
+      <div class="price-foot">
+        <span class="pf-label">Total build</span>
+        <span class="pf-total">$1,100</span>
+      </div>
+    </div>
+
+    <p class="price-context reveal">The site goes live around day 15, roughly halfway through. <strong>You see it working before it's paid off.</strong> The customer-message tools, the auto-answers, and the review system are all switched on and running through your first month, so you can watch the reviews start coming in and the questions start answering themselves, before any decision about keeping them.</p>
+  </div>
+</section>
+
+<!-- WHAT YOU OWN -->
+<section class="own">
+  <div class="wrap">
+    <span class="eyebrow reveal">Plain terms</span>
+    <h2 class="reveal">What's <em>yours</em>, spelled out.</h2>
+    <p class="own-intro reveal">No fine print games. Here is exactly what you own and how the site stays live, said straight.</p>
+
+    <div class="own-grid reveal">
+      <div class="own-cell yours">
+        <div class="oc-head">Yours, always</div>
+        <ul>
+          <li>Your domain name, registered in your name</li>
+          <li>Your brand, logo, photos, and all your content</li>
+          <li>Your customer messages and reviews</li>
+          <li>A portable copy of your site, on request</li>
+        </ul>
+      </div>
+      <div class="own-cell platform">
+        <div class="oc-head">Runs on our platform</div>
+        <ul>
+          <li>The live website and its hosting</li>
+          <li>The one-inbox message system</li>
+          <li>The automatic answers</li>
+          <li>The review system</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="hosting-note reveal">
+      <p>A designer builds a site once. Keeping it live and running takes hosting, the same as any professional site. <strong>Your site is hosted and maintained on our platform. After your first month, ongoing hosting and support is a simple monthly, and we'll walk you through the options once you've seen it working.</strong> If you ever choose to leave, you keep your domain, your brand, and your content, and we'll provide a portable copy of your site.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SCOPE -->
+<section class="scope">
+  <div class="wrap">
+    <div class="scope-inner">
+      <div class="reveal">
+        <div class="sc-h">What this handles</div>
+        <p><strong>The way customers find you, understand you, reach you, and talk about you.</strong> The public face of Montego Bay, built to earn trust before a single package moves.</p>
+      </div>
+      <div class="reveal">
+        <div class="sc-h">What this doesn't touch</div>
+        <p>Your shipping system, your warehouse operation, and your customs process stay exactly as they are. <strong>This runs alongside your current setup, not through it.</strong> Nothing you already rely on gets disturbed.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSE -->
+<section class="close">
+  <div class="wrap">
+    <h2 class="reveal">Turn on the lights for <em>Montego Bay.</em></h2>
+    <p class="reveal">The branch already delivers. This just makes sure the next customer who looks you up finds a company worth trusting, and hears from you before they ever have to ask twice.</p>
+    <div class="pay-head reveal">Ready to start</div>
+    <div class="cta-row reveal">
+      <a href="https://cash.app/$QuesPaid" class="cta" target="_blank" rel="noopener">
+        <span class="cta-inner">Send $500 deposit<span class="cta-sub">Begins the work</span></span>
+        <span class="arr">→</span>
+      </a>
+      <a href="https://cash.app/$QuesPaid" class="cta secondary" target="_blank" rel="noopener">
+        <span class="cta-inner">Send weekly $150<span class="cta-sub">Weeks 1–4</span></span>
+      </a>
+    </div>
+    <p class="pay-note reveal">Both buttons open Cash App to <strong>$QuesPaid</strong>. Enter the amount shown on the button when it opens. Questions first? <a href="mailto:que@queathena.com">Reply and we'll talk.</a></p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="sig">
+      <strong>Prepared for CueShip Montego Bay</strong>
+      Relaunch proposal · valid for review
+    </div>
+    <div class="ref">CueShip · Montego Bay · Jamaica</div>
+  </div>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach((el, i) => {
+    el.style.transitionDelay = Math.min(i * 40, 240) + 'ms';
+    obs.observe(el);
+  });
+</script>
+
+</body>
+</html>
