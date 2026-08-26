@@ -15,8 +15,10 @@
     --dust: #B8B2A8;
     --plaster: #DEDAD3;
     --blood: #8C2822;
+    --blood-hover: #C4453A;
     --bronze: #7A6242;
     --brass: #9C845C;
+    --gold-bright: #CCA96E;
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -114,7 +116,8 @@
     font-size: 10px;
     letter-spacing: 0.26em;
     text-transform: uppercase;
-    color: var(--brass);
+    color: var(--gold-bright);
+    font-weight: 500;
     margin-bottom: 26px;
   }
 
@@ -145,11 +148,11 @@
 
   .cell h3 {
     font-family: 'Jost', sans-serif;
-    font-weight: 400;
+    font-weight: 500;
     font-size: 10px;
     letter-spacing: 0.24em;
     text-transform: uppercase;
-    color: var(--brass);
+    color: var(--gold-bright);
     margin-bottom: 18px;
   }
 
@@ -162,6 +165,15 @@
     line-height: 1.55;
     padding: 9px 0;
     color: var(--plaster);
+    transition: color 0.2s ease;
+  }
+
+  .cell li:hover {
+    color: var(--blood-hover);
+  }
+
+  .cell.no li:hover {
+    color: var(--blood-hover);
   }
 
   .cell.no li { color: var(--stone-light); }
@@ -186,12 +198,20 @@
     font-size: 10px;
     letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: var(--bronze);
+    color: var(--gold-bright);
+    font-weight: 500;
     flex: 0 0 84px;
     padding-top: 4px;
   }
 
-  .terms .v { color: var(--plaster); }
+  .terms .v {
+    color: var(--plaster);
+    transition: color 0.2s ease;
+  }
+
+  .terms li:hover .v {
+    color: var(--blood-hover);
+  }
 
   /* ── THE ONE RED THING ── */
   .line {
