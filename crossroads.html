@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Should I Stay or Should I Leave — A Private Space to Decide at the Crossroads</title>
+<meta name="description" content="For the woman standing at the crossroads of her marriage, who can't tell if what she feels is doubt or her answer. A private five weeks of thinking it through with someone neutral, until you trust your own read. Not therapy. Not coaching.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Raleway:wght@300;400;500&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ivory: #F6F2EC;
+    --ivory-deep: #EFE8DE;
+    --clay: #C9A896;
+    --clay-deep: #B08E7C;
+    --ink: #3A2E33;
+    --ink-soft: #6A5B5F;
+    --sage: #8B9A82;
+    --sage-soft: #A7B39F;
+    --gold: #C6A15B;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--ivory);
+    color: var(--ink);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
+    line-height: 1.9;
+    font-size: 17px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { max-width: 680px; margin: 0 auto; padding: 0 32px; }
+
+  /* HERO with the quiet split motif */
+  .hero {
+    padding: 128px 0 84px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* two faint lines that pull apart, then a centered one resolves below on scroll */
+  .fork {
+    width: 100%;
+    max-width: 340px;
+    margin: 0 auto 52px;
+    height: 46px;
+    position: relative;
+  }
+  .fork span {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 1px;
+    height: 46px;
+    background: linear-gradient(to bottom, transparent, var(--clay-deep));
+    transform-origin: bottom center;
+  }
+  .fork .l { transform: rotate(-18deg); opacity: 0.55; }
+  .fork .r { transform: rotate(18deg); opacity: 0.55; }
+
+  .eyebrow {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 400;
+    font-size: 12px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--clay-deep);
+    margin-bottom: 36px;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    font-size: clamp(32px, 5vw, 50px);
+    line-height: 1.24;
+    color: var(--ink);
+    margin-bottom: 30px;
+  }
+  .hero h1 em { font-style: italic; color: var(--clay-deep); }
+
+  .hero-sub {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(19px, 2.6vw, 23px);
+    line-height: 1.62;
+    color: var(--ink-soft);
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  .thread {
+    width: 1px;
+    height: 72px;
+    margin: 56px auto;
+    background: linear-gradient(to bottom, transparent, var(--sage-soft), transparent);
+  }
+
+  .section { padding: 8px 0; }
+  .section p { margin-bottom: 26px; color: var(--ink); font-weight: 300; }
+  .section p.soft { color: var(--ink-soft); }
+
+  .lead-line {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    font-size: clamp(23px, 3.4vw, 30px);
+    line-height: 1.4;
+    color: var(--ink);
+    margin-bottom: 32px !important;
+  }
+  .lead-line em { font-style: italic; color: var(--clay-deep); }
+
+  .situations {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 19px;
+    line-height: 1.95;
+    color: var(--ink-soft);
+    padding: 4px 0 8px;
+  }
+
+  /* centered heading blocks */
+  .center-head { text-align: center; padding-top: 20px; }
+  .center-head .eyebrow { margin-bottom: 22px; }
+  .center-head h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    font-size: clamp(27px, 4vw, 37px);
+    line-height: 1.3;
+    color: var(--ink);
+    margin-bottom: 20px;
+  }
+  .center-head h2 em { font-style: italic; color: var(--clay-deep); }
+  .center-head .intro {
+    font-weight: 300;
+    color: var(--ink-soft);
+    max-width: 540px;
+    margin: 0 auto;
+  }
+
+  /* the rhythm (middle-path arc, prose not labeled weeks) */
+  .rhythm {
+    margin: 64px 0 24px;
+    position: relative;
+  }
+  .rhythm::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--clay) 0%, var(--clay-deep) 45%, var(--sage) 100%);
+    transform: translateX(-50%);
+    opacity: 0.38;
+  }
+  .move {
+    position: relative;
+    background: var(--ivory);
+    padding: 30px 0;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 1.05s ease, transform 1.05s ease;
+    max-width: 460px;
+    margin: 0 auto;
+  }
+  .move.visible { opacity: 1; transform: translateY(0); }
+  .move-dot {
+    width: 9px; height: 9px; border-radius: 50%;
+    background: var(--ivory);
+    border: 1px solid var(--clay-deep);
+    margin: 0 auto 20px;
+    position: relative; z-index: 2;
+  }
+  .move:last-child .move-dot { background: var(--sage); border-color: var(--sage); }
+  .move-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .move-text em { font-style: italic; color: var(--clay-deep); }
+
+  /* what it is not */
+  .contrast {
+    background: var(--ivory-deep);
+    padding: 76px 0;
+    margin: 32px 0;
+  }
+  .contrast h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    font-size: clamp(25px, 3.6vw, 33px);
+    line-height: 1.34;
+    color: var(--ink);
+    margin-bottom: 26px;
+    text-align: center;
+  }
+  .contrast h2 em { font-style: italic; color: var(--clay-deep); }
+  .contrast p { font-weight: 300; color: var(--ink); margin-bottom: 22px; }
+  .contrast p:last-child { margin-bottom: 0; }
+
+  /* how it works */
+  .how h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    font-size: clamp(26px, 3.6vw, 34px);
+    line-height: 1.34;
+    color: var(--ink);
+    margin-bottom: 26px;
+    text-align: center;
+  }
+  .how h2 em { font-style: italic; color: var(--clay-deep); }
+  .how p { font-weight: 300; color: var(--ink); margin-bottom: 22px; }
+  .how p.center { text-align: center; color: var(--ink-soft); }
+  .how .held {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 20px;
+    line-height: 1.6;
+    color: var(--ink);
+    text-align: center;
+    max-width: 520px;
+    margin: 8px auto 0;
+  }
+
+  /* story */
+  .story { padding: 80px 0; text-align: center; }
+  .story .eyebrow { margin-bottom: 26px; }
+  .story p {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    font-size: clamp(20px, 2.8vw, 24px);
+    font-style: italic;
+    line-height: 1.62;
+    color: var(--ink);
+    max-width: 550px;
+    margin: 0 auto 24px;
+  }
+  .story p.plain {
+    font-style: normal;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 17px;
+    font-weight: 300;
+    color: var(--ink-soft);
+  }
+
+  /* application / quiet letter */
+  .letter {
+    background: var(--ivory-deep);
+    padding: 80px 0;
+    text-align: center;
+  }
+  .letter h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    font-size: clamp(26px, 3.8vw, 35px);
+    color: var(--ink);
+    margin-bottom: 24px;
+  }
+  .letter h2 em { font-style: italic; color: var(--clay-deep); }
+  .letter p { font-weight: 300; color: var(--ink); margin-bottom: 22px; max-width: 560px; margin-left: auto; margin-right: auto; }
+  .letter p.soft { color: var(--ink-soft); }
+
+  /* close */
+  .close { padding: 84px 0 40px; text-align: center; }
+  .invest-label {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 400;
+    font-size: 12px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--clay-deep);
+    margin-bottom: 18px;
+  }
+  .invest-amount {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    font-size: 46px;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .invest-note { font-weight: 300; font-size: 15px; color: var(--ink-soft); margin-bottom: 56px; }
+  .close-line {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 21px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+    max-width: 460px;
+    margin: 0 auto 44px;
+  }
+  .cta {
+    display: inline-block;
+    font-family: 'Raleway', sans-serif;
+    font-weight: 500;
+    font-size: 14px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ivory);
+    background: var(--clay-deep);
+    padding: 22px 52px;
+    border-radius: 2px;
+    text-decoration: none;
+    transition: background 0.4s ease, transform 0.4s ease;
+  }
+  .cta:hover { background: var(--ink); transform: translateY(-2px); }
+  .cta-under {
+    display: block;
+    margin-top: 22px;
+    font-weight: 300;
+    font-size: 14px;
+    color: var(--ink-soft);
+    font-style: italic;
+    font-family: 'Playfair Display', serif;
+    line-height: 1.6;
+  }
+  .fallback {
+    margin-top: 28px;
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--ink-soft);
+    opacity: 0.85;
+  }
+  .fallback a { color: var(--clay-deep); text-decoration: underline; text-underline-offset: 3px; }
+
+  footer {
+    text-align: center;
+    padding: 60px 0 70px;
+    border-top: 1px solid rgba(201,168,150,0.28);
+    margin-top: 40px;
+  }
+  .footer-mark { font-family: 'Playfair Display', serif; font-size: 18px; color: var(--ink); letter-spacing: 0.04em; margin-bottom: 8px; }
+  .footer-sub { font-family: 'Raleway', sans-serif; font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--clay-deep); }
+
+  @media (max-width: 600px) {
+    .hero { padding: 92px 0 60px; }
+    .wrap { padding: 0 26px; }
+    .invest-amount { font-size: 38px; }
+    .contrast, .how, .letter { padding: 58px 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .move { opacity: 1; transform: none; transition: none; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="fork"><span class="l"></span><span class="r"></span></div>
+      <div class="eyebrow">At the Crossroads of Your Marriage</div>
+      <h1>Should you stay, or should you leave. And you can't tell anymore if what you feel is doubt, or your <em>answer.</em></h1>
+      <p class="hero-sub">You've been standing at that fork so long you've stopped trusting your own read of it.</p>
+    </div>
+  </section>
+
+  <div class="thread"></div>
+
+  <section class="section">
+    <div class="wrap">
+      <p>You go back and forth. Some days you're sure, and some days the sureness looks like fear wearing a costume, and you can't tell which is which anymore. You've made the case for leaving in your head a hundred times. You've made the case for staying just as many. And you're no closer, because every argument has a good answer, and the good answers cancel each other out, and you're left exactly where you started, except more tired.</p>
+
+      <p class="soft">You can't really talk to anyone about it, either.</p>
+
+      <p>Your friends already have an opinion. Your family has a side. He's the one person you can't ask, because he's the question. So you carry it alone, in the car, in the shower, at two in the morning, this thing that's quietly running your whole life while everyone around you thinks you're fine.</p>
+    </div>
+  </section>
+
+  <div class="thread"></div>
+
+  <section class="section">
+    <div class="wrap center-head">
+      <div class="eyebrow">If you recognize yourself here</div>
+      <h2>You already know<br>which one you are.</h2>
+    </div>
+    <p class="situations">You're in a marriage that isn't bad enough to leave and isn't good enough to stay in, and you've been living in that gap for longer than you'll admit. Some days you're sure it's over. Some days you're sure it's fixable. You can't tell if wanting to stay is love or just the fear of starting over. You can't tell if wanting to leave is clarity or just the exhaustion talking. You're the one researching "should I stay or should I leave" at midnight and closing the tab feeling worse than before you opened it.</p>
+    <p class="soft" style="text-align:center; max-width:520px; margin:12px auto 0;">Different days, different arguments. The same place. Standing at the fork, unable to trust your own read of it.</p>
+  </section>
+
+  <div class="thread"></div>
+
+  <section class="section">
+    <div class="wrap center-head">
+      <div class="eyebrow">Here's what I know, because I lived it</div>
+    </div>
+    <div class="wrap">
+      <p class="lead-line">I left my marriage because leaving felt like the only way to get <em>clear.</em></p>
+      <p>That's the part I need you to hear. The decision I thought I was making, stay or go, wasn't really the decision at all. I couldn't stand being in the fog one more day, and divorce was the only door out of the fog I could find. So I took it. Not because I knew it was the answer. Because I couldn't see any other way to stop not-knowing.</p>
+      <p>What I actually needed back then was someone unbiased and patient and warm. Not on the side of the marriage. Not on the side of my family. On mine. Someone to help me look at the real weight of it, the honest costs on both sides, and help me learn what I actually needed underneath all of it, which, it turned out, had almost nothing to do with him.</p>
+      <p class="soft">I think if I'd had that, I might have reached a completely different decision. And whatever I decided, it would have been mine, made from clarity instead of exhaustion.</p>
+    </div>
+  </section>
+
+  <section class="contrast">
+    <div class="wrap">
+      <h2>I looked for this and<br>couldn't <em>find</em> it.</h2>
+      <p>I tried therapy. It held my feelings, and I needed that, but it didn't move me anywhere. I'd leave each week having felt a lot and decided nothing, still standing at the same fork.</p>
+      <p>I looked at relationship coaching. But it had already picked a side before I walked in. It was built to save the marriage, or built to get me out of it, and either way it wanted an outcome before I did. I couldn't get clear from inside something that had already decided for me.</p>
+      <p class="soft">What I needed was in between the two, and nobody was offering it. Support that actually moved forward, from someone who wasn't rooting for a verdict.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap center-head">
+      <div class="eyebrow">What this is</div>
+      <h2>Five weeks of thinking it<br>through, <em>with someone.</em></h2>
+      <p class="intro">This is a private five weeks where we think through your decision together, until you can trust your own read of it. I'm not here to tell you to stay. I'm not here to tell you to go. I'm here so you stop having to figure it out completely alone.</p>
+    </div>
+
+    <div class="rhythm">
+      <div class="move">
+        <div class="move-dot"></div>
+        <div class="move-text">We start by getting the fog itself named, and by giving you room to ask the question honestly, without the guilt that's been sitting on top of it.</div>
+      </div>
+      <div class="move">
+        <div class="move-dot"></div>
+        <div class="move-text">We separate what <em>you</em> need from what you're deciding about him. They've been tangled into one question. They were never the same question.</div>
+      </div>
+      <div class="move">
+        <div class="move-dot"></div>
+        <div class="move-text">We look at the real thing. The honest weight on both sides. What's yours to carry, what's the relationship's, and what's fear that's been dressed up as a reason.</div>
+      </div>
+      <div class="move">
+        <div class="move-dot"></div>
+        <div class="move-text">And slowly you start to tell the difference between doubt and an actual answer, which is the thing you lost somewhere along the way.</div>
+      </div>
+      <div class="move">
+        <div class="move-dot"></div>
+        <div class="move-text">Until you reach a read you trust. Not a verdict I hand you. <em>Yours.</em> And you sit with it long enough to know it holds before you take it out into your life.</div>
+      </div>
+    </div>
+
+    <p class="soft" style="text-align:center; max-width:520px; margin:24px auto 0;">Whether that read is to stay, to go, or to see that it was never really about him, you get there yourself.</p>
+  </section>
+
+  <section class="contrast">
+    <div class="wrap">
+      <h2>Somewhere <em>neutral</em><br>to think it through.</h2>
+      <p>Right now the only people you can talk to are the ones with a stake in the answer. Your friends already lean one way. Your family will take a side and hold it long after you've moved on. And every time you say the hard part out loud to them, you're shaping how they see your husband and your marriage over a decision you may not even make.</p>
+      <p>You can't get an honest read that way, and you shouldn't have to poison the well you might still be living beside.</p>
+      <p class="soft">This is a place outside all of that. Someone with no stake in whether you stay or go, so you can be completely honest without consequences, and see the thing clearly for once, before you say a word to anyone who's in it with you.</p>
+    </div>
+  </section>
+
+  <section class="how">
+    <div class="wrap">
+      <h2>Built around the life<br>you're <em>actually living.</em></h2>
+      <p class="center">Five weeks. Private. Just you and me.</p>
+      <p>We do it by voice note, on your own time. There's nothing to schedule, no call to sit up straight for, no set hour where you have to have it together. You send your thoughts when you have a quiet minute. I answer with real guidance, within a window you can count on. It moves at the pace of your actual week, not a curriculum.</p>
+      <p class="held">You get to be held through the whole thing without having to show up anywhere, or perform being fine.</p>
+    </div>
+  </section>
+
+  <section class="letter">
+    <div class="wrap">
+      <h2>How you <em>start.</em></h2>
+      <p>There's no checkout button. This isn't the kind of thing you buy on an impulse at midnight.</p>
+      <p>You write to me instead. You tell me where you are, in as few or as many words as you have. What you're deciding. How long you've been carrying it. What you need. It doesn't have to be neat.</p>
+      <p class="soft">I read every letter myself. If it feels like a fit, I write you back, and we talk it through a little before anything else happens. By voice note, on your own time, or a call if you'd rather. However you'll feel most honest. If it isn't a fit, I'll tell you that plainly and point you toward what might serve you better. I only take a few women through this at a time, so this part matters.</p>
+    </div>
+  </section>
+
+  <section class="close">
+    <div class="wrap">
+      <div class="invest-label">The investment</div>
+      <div class="invest-amount">$3,500</div>
+      <div class="invest-note">The price goes up soon.</div>
+
+      <p class="close-line">You've been waiting to feel sure before you move. This is how you stop deciding alone.</p>
+
+      <a href="mailto:que@queathena.com?subject=Tell%20me%20where%20you%20are&body=You%20don't%20have%20to%20make%20this%20neat.%20Just%20start%20where%20you%20are.%0A%0A%E2%80%94%20What%20decision%20are%20you%20battling%20with%3F%0A%0A%0A%E2%80%94%20How%20long%20have%20you%20been%20going%20back%20and%20forth%20with%20this%3F%0A%0A%0A%E2%80%94%20What%20makes%20it%20so%20hard%20to%20trust%20your%20current%20answer%3F%0A%0A%0A%E2%80%94%20What%20do%20you%20need%20that%20you're%20not%20getting%20anywhere%20else%3F%0A%0A%0AAnything%20else%20you%20want%20me%20to%20know%3A%0A%0A" class="cta">Tell me where you are</a>
+      <span class="cta-under">This opens a letter to me. Write as little or as much<br>as you have. I read every one myself, and I write<br>you back before anything else happens.</span>
+      <p class="fallback">If your email doesn't open, write me directly at <a href="mailto:que@queathena.com">que@queathena.com</a></p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-mark">At the Crossroads</div>
+    <div class="footer-sub">NextSeasonHer™ &nbsp;·&nbsp; Que Athena</div>
+  </footer>
+
+<script>
+  const moves = document.querySelectorAll('.move');
+  if ('IntersectionObserver' in window) {
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) { entry.target.classList.add('visible'); obs.unobserve(entry.target); }
+      });
+    }, { threshold: 0.3 });
+    moves.forEach((m) => obs.observe(m));
+  } else {
+    moves.forEach((m) => m.classList.add('visible'));
+  }
+</script>
+
+</body>
+</html>
