@@ -230,6 +230,7 @@ footer a{color:inherit}
 <script>
 (function(){
   var GHL_WEBHOOK='https://services.leadconnectorhq.com/hooks/alPJ2sLJNwsIbg0d1dKR/webhook-trigger/b7a9e253-0e23-4539-9bc1-c8b3be31c03d';
+  var GHL_WEBHOOK_MEN='https://services.leadconnectorhq.com/hooks/alPJ2sLJNwsIbg0d1dKR/webhook-trigger/f8f340d8-24bb-4d32-87aa-94aeaa3519d3';
   var DESSERT='https://nextseasonher.com/dating-by-dessert.html?utm_source=second-date-test&utm_medium=tool&utm_campaign=dessert#waitlist';
   var KEY='qaSecondDateTest.v1', CKEY='qaSecondDateTest.contact', s={}, contact=null;
   try{s=JSON.parse(localStorage.getItem(KEY))||{};}catch(e){s={};}
@@ -413,7 +414,7 @@ footer a{color:inherit}
     err.textContent='';var y=score();
     var data={first_name:name,email:em,gender:s.g==='man'?'Man':'Woman',source:'Second Date Test (public)',tag:'second-date-test',his_score:String(y),verdict:verdict(c,y)[0].replace(/\.$/,''),page:location.href};
     var p=new URLSearchParams(location.search);['utm_source','utm_medium','utm_campaign'].forEach(function(k){if(p.get(k))data[k]=p.get(k);});
-    try{fetch(GHL_WEBHOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),keepalive:true}).catch(function(){});}catch(e){}
+    try{fetch(s.g==='man'?GHL_WEBHOOK_MEN:GHL_WEBHOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),keepalive:true}).catch(function(){});}catch(e){}
     contact={first_name:name,email:em};try{localStorage.setItem(CKEY,JSON.stringify(contact));}catch(e){}
     paint();var t=document.getElementById('partTwo');if(t.scrollIntoView)t.scrollIntoView({behavior:'smooth',block:'start'});
   });
