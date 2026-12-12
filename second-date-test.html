@@ -130,26 +130,52 @@ section.part{padding:96px 0 0}
 footer{margin:100px 0 0;padding:34px 0 calc(44px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);text-align:center;font-size:13px;color:var(--soft)}
 footer a{color:inherit}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+.hero .hook{font-size:clamp(18px,4.8vw,21px);max-width:30ch;margin:0 auto 36px;color:var(--paper)}
+.hero .who{margin:0 auto 22px;flex-wrap:wrap}
+.hero .who button{flex:1 1 200px;max-width:240px;padding:18px 0;background:transparent;color:var(--paper);border:1px solid var(--dust);font-size:16.5px}
+.hero .who button:hover{border-color:#E2B4A8}
+.hero .who button[aria-pressed="true"]{background:var(--blood);border-color:var(--blood)}
+.hero .who button:first-child{background:var(--plaster);color:var(--stone-deep);border-color:var(--plaster)}
+.hero .who button:first-child[aria-pressed="true"]{background:var(--blood);color:var(--paper);border-color:var(--blood)}
+.get{background:var(--card);border-bottom:1px solid var(--line)}
+.get .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding-top:30px;padding-bottom:30px;text-align:center}
+.get strong{display:block;font-weight:500;color:var(--ink);font-size:16px}
+.get span{display:block;font-size:14px;color:var(--soft);line-height:1.5;margin-top:4px}
+@media (max-width:560px){.get .wrap{grid-template-columns:1fr;gap:14px}}
+.why{margin:110px 0 0;padding:72px 0 0;border-top:1px solid var(--line);text-align:center}
+.why h2{font-family:var(--serif);font-weight:400;font-size:clamp(30px,7.5vw,40px);line-height:1.15;color:var(--ink);margin:0 auto 24px;max-width:18ch}
+.why p{max-width:36ch;margin:0 auto 20px;color:var(--soft)}
+.maker{display:flex;align-items:center;gap:16px;max-width:420px;margin:36px auto;text-align:left}
+.maker img{width:72px;height:72px;border-radius:50%;object-fit:cover;object-position:50% 30%;flex:none}
+.maker p{margin:0;font-size:15.5px}
 </style>
 </head>
 <body>
-<header class="hero">
+<header class="hero" id="top">
   <div class="wrap">
-    <p class="eyebrow">Que Athena · Marriage-minded dating mentor</p>
-    <h1>The Second <em>Date</em> Test</h1>
-    <p>Five questions about what they actually did. Two minutes. Your answer on whether they get a second date.</p>
-    <p class="sub">For women and men. Free, and your result shows without signing up.</p>
+    <p class="eyebrow">The Second Date Test</p>
+    <h1>Should there be a <em>second date?</em></h1>
+    <p class="hook">Chemistry can fool you. What they actually did won't. Answer five quick questions and know before you text back.</p>
+    <div class="who" role="group" aria-label="Start the test">
+      <button type="button" data-g="woman" aria-pressed="false">Start as a woman</button>
+      <button type="button" data-g="man" aria-pressed="false">Start as a man</button>
+    </div>
+    <p class="sub">For women and men · Your result shows instantly · No sign-up needed</p>
   </div>
 </header>
 
+<div class="get">
+  <div class="wrap">
+    <div><strong>Your score</strong><span>out of 5, based on what they did</span></div>
+    <div><strong>A clear verdict</strong><span>see them again, one more date, or let them go</span></div>
+    <div><strong>What to watch</strong><span>the signals to look for on date two</span></div>
+  </div>
+</div>
+
 <main class="wrap">
-  <div class="intro">
-    <p>Take it within 24 hours of the date, before your friends weigh in.</p>
-    <p>Start here:</p>
-    <div class="who" role="group" aria-label="I'm a">
-      <button type="button" data-g="woman" aria-pressed="false">I'm a woman</button>
-      <button type="button" data-g="man" aria-pressed="false">I'm a man</button>
-    </div>
+  <div class="intro" id="intro" hidden>
+    <p>Answer within 24 hours of the date, before your friends weigh in.</p>
     <div class="field two" id="dateFields" hidden>
       <div><label for="who">Their first name or initial</label><input id="who" data-k="who" autocomplete="off"></div>
       <div><label for="when">Date of the date</label><input id="when" data-k="when" type="date"></div>
@@ -215,6 +241,18 @@ footer a{color:inherit}
 
     <div class="offers" id="offers"></div>
     <div class="reset"><button type="button" id="resetBtn">Start a new date</button></div>
+  </section>
+
+  <section class="why" aria-labelledby="whyTitle">
+    <p class="eyebrow">Why this works</p>
+    <h2 id="whyTitle">Most people decide with the wrong part of the date.</h2>
+    <p>After a good night, your mind replays the best moments and quietly skips the rest. That's how people end up three months into something that was clear on date one.</p>
+    <p>This test looks only at what they did: whether they showed up present, stayed curious about you, were clear about what they want, and followed through.</p>
+    <div class="maker">
+      <img src="que-portrait.jpg" alt="Que Athena" width="72" height="72">
+      <p>Made by <strong>Que Athena</strong>, a marriage-minded dating mentor and host of Dating by Dessert, a dinner for vetted singles.</p>
+    </div>
+    <a class="btn" href="#top" id="toTop">Take the test</a>
   </section>
 
   <section class="faq" aria-labelledby="faqTitle">
@@ -330,7 +368,7 @@ footer a{color:inherit}
   function paint(){
     document.querySelectorAll('.who button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.g===s.g));});
     var c=g();
-    document.getElementById('dateFields').hidden=!c;document.getElementById('partOne').hidden=!c;
+    document.getElementById('dateFields').hidden=!c;document.getElementById('intro').hidden=!c;document.getElementById('partOne').hidden=!c;
     document.querySelectorAll('#qList .q').forEach(function(q,i){var k='h'+(i+1);q.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',String(s[k]===b.dataset.v));});});
     if(c)document.querySelectorAll('#mList .q').forEach(function(q,i){var k=c.mirror[i][0];q.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',String(s[k]===b.dataset.v));});});
     document.querySelectorAll('input[data-k]').forEach(function(i){i.value=s[i.dataset.k]||'';});
@@ -372,7 +410,7 @@ footer a{color:inherit}
 
   document.querySelectorAll('.who button').forEach(function(b){b.addEventListener('click',function(){
     if(s.g!==b.dataset.g){var keep={who:s.who,when:s.when};s=keep;s.g=b.dataset.g;save();build();}
-    paint();var p=document.getElementById('partOne');if(p.scrollIntoView)setTimeout(function(){p.scrollIntoView({behavior:'smooth',block:'start'});},60);
+    paint();var p=document.getElementById('intro');if(p.scrollIntoView)setTimeout(function(){p.scrollIntoView({behavior:'smooth',block:'start'});},60);
   });});
   document.querySelectorAll('input[data-k]').forEach(function(i){i.addEventListener('input',function(){s[i.dataset.k]=i.value;save();});});
 
