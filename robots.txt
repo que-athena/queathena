@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /closed-almost-dashboard.html
+Disallow: /closed-almost-onboarding.html
+Disallow: /closed-almost-proposal-080126.html
+Disallow: /closed-almost1.html
+Disallow: /closed-cueship-proposal.html
+
+Sitemap: https://queathena.com/sitemap.xml
