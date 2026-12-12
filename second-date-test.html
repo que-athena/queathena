@@ -149,6 +149,28 @@ footer a{color:inherit}
 .maker{display:flex;align-items:center;gap:16px;max-width:420px;margin:36px auto;text-align:left}
 .maker img{width:72px;height:72px;border-radius:50%;object-fit:cover;object-position:50% 30%;flex:none}
 .maker p{margin:0;font-size:15.5px}
+
+.offer.star{border:2px solid var(--blood)}
+.offer .otop{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 0 4px}
+.offer .otop h3{margin:0}
+.offer .price{margin:0;font-family:var(--serif);font-size:28px;color:var(--ink);white-space:nowrap}
+.offer .price s{font-size:17px;color:var(--soft);opacity:.7;margin-right:4px}
+.offer .note{font-size:14.5px;color:var(--blood);margin:0 0 14px}
+.offer ul{list-style:none;padding:0;margin:0 0 22px}
+.offer li{position:relative;padding:6px 0 6px 22px;font-size:15.5px;color:var(--body)}
+.offer li:before{content:'';position:absolute;left:2px;top:17px;width:10px;height:1px;background:var(--blood)}
+.offer .btn{width:100%;max-width:none}
+/* men's side */
+body.g-man{--blood:#9C7A45;--paper:#EFECE6}
+body.g-man .part-head h2,body.g-man .offers h2{color:#1A1816}
+body.g-man .result{background:#1E1C1A;border-color:#1E1C1A}
+body.g-man .result h3,body.g-man .result .count{color:#F3EEE5}
+body.g-man .result p,body.g-man .result .notes li{color:#CFC8BD}
+body.g-man .result .of,body.g-man .rulebox{color:#C9A66B}
+body.g-man .offer.star{background:#1E1C1A;border-color:#9C7A45}
+body.g-man .offer.star h3,body.g-man .offer.star .price,body.g-man .offer.star li{color:#F3EEE5}
+body.g-man .offer.star .note{color:#C9A66B}
+body.g-man .offer.star .btn{background:#C9A66B;border-color:#C9A66B;color:#1A1816}
 </style>
 </head>
 <body>
@@ -307,9 +329,9 @@ footer a{color:inherit}
         ['m6','Pulling away from the steady one',"You enjoyed the date and still want to run. Sometimes peace feels unfamiliar, so it reads as boring."]
       ],
       offers:[
-        ['For every date · DatingAsHer™','Husband Material','My private dating app: write what you want in a husband, then check every man against it, date by date.','Get Husband Material','https://nextseasonher.com/husband-material.html?utm_source=second-date-test&utm_medium=tool',true],
-        ['This date · $37','One Date Debrief','Still not sure about him? Tell me what happened and get my voice note back within 24 hours, Monday to Friday.','Book a One Date Debrief','https://nextseasonher.com/one-date-debrief.html?utm_source=second-date-test&utm_medium=tool',false],
-        ['In person','Dating by Dessert',"Tired of swiping? A small table of vetted singles, and something sweeter by dessert. Coming to a city near you.",'Join the waitlist',DESSERT,false]
+        {tag:'Most popular \u00b7 Every date',name:'Husband Material',price:'$47',was:'',note:'One payment, lifetime access. Founding price until Feb 14.',points:['Write your Husband Profile: what you want and won\u2019t accept','Track every man, date by date, by what he actually did','A five-minute game plan before every date'],cta:'Get Husband Material',href:'https://nextseasonher.com/husband-material.html?utm_source=second-date-test&utm_medium=tool',star:true},
+        {tag:'For this date',name:'One Date Debrief',price:'$37',was:'$67',note:'Introductory price, for a limited time.',points:['Tell me what happened: one date, one man or one moment','My voice note back within 24 hours, Monday to Friday','One follow-up question after you listen'],cta:'Book my debrief',href:'https://nextseasonher.com/one-date-debrief.html?utm_source=second-date-test&utm_medium=tool'},
+        {tag:'In person',name:'Dating by Dessert',price:'$35+',was:'',note:'Per seat. Join the waitlist, seats open city by city.',points:['A small table of vetted singles','Sealed envelopes run the night','Matches revealed the next morning'],cta:'Join the waitlist',href:DESSERT}
       ]
     },
     man:{
@@ -341,8 +363,8 @@ footer a{color:inherit}
         ['m6','Pulling away from the steady one',"You enjoyed the date and still want to run. Sometimes peace feels unfamiliar, so it reads as boring."]
       ],
       offers:[
-        ['This date \u00b7 $67','Date With Her Debrief',"Not sure what her actions mean? Walk me through the date and get a woman's honest read within 24 hours, Monday to Friday.",'Get my debrief','date-with-her-debrief.html?utm_source=second-date-test&utm_medium=tool',true],
-        ['In person','Dating by Dessert',"A small table of vetted singles who are serious about dating. No swiping, no guessing if she's single. Coming to a city near you.",'Join the waitlist',DESSERT,false]
+        {tag:'For this date',name:'Date With Her Debrief',price:'$67',was:'',note:'A mature woman\u2019s honest read, within 24 hours.',points:['Walk me through the date, facts first','What her actions meant, and your next move','One follow-up question after you listen'],cta:'Get my debrief',href:'date-with-her-debrief.html?utm_source=second-date-test&utm_medium=tool',star:true},
+        {tag:'In person',name:'Dating by Dessert',price:'$35+',was:'',note:'Per seat. Join the waitlist, seats open city by city.',points:['A small table of vetted singles who are serious','No swiping, no guessing if she\u2019s single','Matches revealed the next morning'],cta:'Join the waitlist',href:DESSERT}
       ]
     }
   };
@@ -363,11 +385,14 @@ footer a{color:inherit}
     c.qs.forEach(function(q,i){var k='h'+(i+1),d=el('div','q');d.appendChild(el('p','num',NUM[i]));d.appendChild(el('h3',null,q[0]));d.appendChild(el('p','hint',q[1]));d.appendChild(ynRow(k,q[0]));ql.appendChild(d);});
     c.mirror.forEach(function(m){var d=el('div','q small');d.appendChild(el('h3',null,m[1]));d.appendChild(ynRow(m[0],m[1]));ml.appendChild(d);});
     var of=document.getElementById('offers');of.innerHTML='';of.appendChild(el('h2',null,"What to do with your answer"));
-    c.offers.forEach(function(o){var d=el('div','offer');d.appendChild(el('p','tag',o[0]));d.appendChild(el('h3',null,o[1]));d.appendChild(el('p',null,o[2]));var a=el('a','btn'+(o[5]?'':' ghost'),o[3]);a.href=o[4];d.appendChild(a);of.appendChild(d);});
+    c.offers.forEach(function(o){var d=el('div','offer'+(o.star?' star':''));d.appendChild(el('p','tag',o.tag));
+      var top=el('div','otop');top.appendChild(el('h3',null,o.name));var pr=el('p','price');if(o.was){pr.appendChild(el('s',null,o.was));pr.appendChild(document.createTextNode(' '));}pr.appendChild(document.createTextNode(o.price));top.appendChild(pr);d.appendChild(top);
+      d.appendChild(el('p','note',o.note));var ul=el('ul');o.points.forEach(function(t){ul.appendChild(el('li',null,t));});d.appendChild(ul);
+      var a=el('a','btn'+(o.star?'':' ghost'),o.cta);a.href=o.href;d.appendChild(a);of.appendChild(d);});
   }
   function paint(){
     document.querySelectorAll('.who button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.g===s.g));});
-    var c=g();
+    var c=g();document.body.classList.toggle('g-man',s.g==='man');
     document.getElementById('dateFields').hidden=!c;document.getElementById('intro').hidden=!c;document.getElementById('partOne').hidden=!c;
     document.querySelectorAll('#qList .q').forEach(function(q,i){var k='h'+(i+1);q.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',String(s[k]===b.dataset.v));});});
     if(c)document.querySelectorAll('#mList .q').forEach(function(q,i){var k=c.mirror[i][0];q.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',String(s[k]===b.dataset.v));});});
