@@ -17,71 +17,67 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wght@0,400;0,600;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --night:#121110;--coal:#1C1A18;--smoke:#2A2724;--brass:#B8955A;--brass-soft:#D4BC8E;--oxblood:#7A1F1A;
-  --bone:#EDE7DD;--ash:#A39C92;--line:rgba(237,231,221,.12);
+  --night:#121110;--coal:#1B1917;--smoke:#2C2926;--brass:#B8955A;--brass-soft:#D9C49A;
+  --bone:#EDE7DD;--soft:#C9C2B7;--line:rgba(237,231,221,.12);
   --serif:'Noto Serif Display',Georgia,serif;--sans:'Jost','Helvetica Neue',Arial,sans-serif;
 }
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--night);color:var(--bone);font-family:var(--sans);font-weight:300;font-size:18px;line-height:1.75;-webkit-font-smoothing:antialiased}
-.wrap{max-width:660px;margin:0 auto;padding:0 max(24px,env(safe-area-inset-left,0px))}
-.eyebrow{font-size:12px;letter-spacing:.28em;text-transform:uppercase;font-weight:500;color:var(--brass);margin:0 0 20px}
-h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.1;margin:0 0 20px;color:#F6F1E9}
-h1{font-size:clamp(42px,10.5vw,68px);letter-spacing:-.01em}
-h2{font-size:clamp(32px,8vw,44px)}
+body{margin:0;background:var(--night);color:var(--bone);font-family:var(--sans);font-weight:400;font-size:19px;line-height:1.8;-webkit-font-smoothing:antialiased}
+.wrap{max-width:600px;margin:0 auto;padding:0 max(28px,env(safe-area-inset-left,0px))}
+.eyebrow{font-size:12.5px;letter-spacing:.28em;text-transform:uppercase;font-weight:500;color:var(--brass);margin:0 0 28px}
+h1,h2{font-family:var(--serif);font-weight:400;line-height:1.12;margin:0 0 28px;color:#F6F1E9}
+h1{font-size:clamp(44px,11vw,70px)}
+h2{font-size:clamp(34px,8.5vw,46px)}
 h1 em,h2 em{font-style:italic;color:var(--brass-soft)}
-p{margin:0 0 20px}
+p{margin:0 0 26px}
 strong{font-weight:500;color:#F6F1E9}
-.rule{width:56px;height:1px;background:var(--brass);border:0;margin:40px 0}
-.btn{display:inline-block;background:var(--brass);color:var(--night);border:1px solid var(--brass);padding:18px 34px;font:500 14px var(--sans);letter-spacing:.18em;text-transform:uppercase;text-decoration:none;transition:background .2s}
+.btn{display:inline-block;background:var(--brass);color:var(--night);border:1px solid var(--brass);padding:20px 36px;font:500 14px var(--sans);letter-spacing:.18em;text-transform:uppercase;text-decoration:none}
 .btn:hover{background:var(--brass-soft)}
 .btn.ghost{background:transparent;color:var(--brass)}
-.btn.ghost:hover{background:rgba(184,149,90,.1)}
+section{padding:130px 0 0}
+section.wrap{padding-top:130px}
+.band{background:var(--coal);margin-top:130px;padding:120px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.band+section{padding-top:130px}
 
-header{padding:88px 0 80px;background:radial-gradient(90% 60% at 85% 0%,rgba(122,31,26,.35),transparent 60%),var(--night);border-bottom:1px solid var(--line)}
-.scene{border-left:2px solid var(--brass);padding:4px 0 4px 22px;margin:0 0 36px;color:var(--ash);font-size:17px}
-.scene p{margin:0 0 12px}
-.scene .txt{display:inline-block;background:var(--smoke);color:var(--bone);border-radius:18px 18px 18px 4px;padding:10px 16px;font-size:16px;margin:6px 0 12px}
-.lede{font-size:20px;color:var(--bone);max-width:34ch}
+header{padding:110px 0 120px;text-align:center;background:radial-gradient(90% 55% at 50% 0%,rgba(122,31,26,.32),transparent 65%),var(--night);border-bottom:1px solid var(--line)}
+.setup{font-size:19px;color:var(--soft);margin:0 auto 22px;max-width:28ch}
+.phone{display:inline-block;text-align:left;background:var(--smoke);border:1px solid rgba(237,231,221,.08);border-radius:22px;padding:18px 22px 20px;margin:0 0 56px;max-width:340px;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.phone small{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--brass);margin:0 0 10px}
+.bubble{display:inline-block;background:#3A3632;color:#F6F1E9;border-radius:20px 20px 20px 6px;padding:13px 18px;font-size:19px;line-height:1.45}
+header .lede{font-size:21px;line-height:1.7;max-width:30ch;margin:0 auto 44px;color:var(--bone)}
 
-section{padding:96px 0 0}
-.band{background:var(--coal);margin-top:96px;padding:88px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.band+section{padding-top:96px}
-ul.marks{list-style:none;padding:0;margin:0}
-ul.marks li{position:relative;padding:18px 0 18px 34px;border-top:1px solid var(--line)}
+ul.marks{list-style:none;padding:0;margin:0 0 44px}
+ul.marks li{position:relative;padding:22px 0 22px 34px;border-top:1px solid var(--line)}
 ul.marks li:last-child{border-bottom:1px solid var(--line)}
-ul.marks li:before{content:'';position:absolute;left:0;top:30px;width:14px;height:1px;background:var(--brass)}
-.pull{font-family:var(--serif);font-style:italic;font-size:clamp(26px,6.5vw,34px);line-height:1.3;color:var(--brass-soft);margin:0 0 28px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin:8px 0 28px}
-.two div{background:var(--night);padding:24px}
-.two h3{font-family:var(--sans);font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--brass);margin:0 0 10px;font-weight:500}
-.two p{margin:0;font-size:16px;color:var(--ash)}
-@media (max-width:560px){.two{grid-template-columns:1fr}}
+ul.marks li:before{content:'';position:absolute;left:0;top:38px;width:14px;height:1px;background:var(--brass)}
+.pull{font-family:var(--serif);font-style:italic;font-size:clamp(28px,7vw,36px);line-height:1.3;color:var(--brass-soft);margin:0 0 40px}
+.two{display:grid;grid-template-columns:1fr;gap:16px;margin:12px 0 40px}
+.two div{border:1px solid var(--line);padding:28px}
+.two h3{font-family:var(--sans);font-size:12.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--brass);margin:0 0 12px;font-weight:500}
+.two p{margin:0;color:var(--soft)}
 .steps{counter-reset:s;list-style:none;padding:0;margin:0}
-.steps li{counter-increment:s;position:relative;padding:0 0 30px 64px}
-.steps li:before{content:'0' counter(s);position:absolute;left:0;top:-4px;font-family:var(--serif);font-size:30px;color:var(--brass)}
-.steps strong{display:block;font-size:19px;margin:0 0 4px}
-.steps p{margin:0;color:var(--ash);font-size:16.5px}
-.bio{display:grid;grid-template-columns:120px 1fr;gap:28px;align-items:start}
-.bio img{width:120px;height:120px;border-radius:50%;object-fit:cover;object-position:50% 30%;border:1px solid var(--brass)}
-@media (max-width:560px){.bio{grid-template-columns:1fr}}
-.offer{border:1px solid var(--brass);padding:56px 32px;text-align:center;background:linear-gradient(180deg,rgba(184,149,90,.06),transparent)}
-.offer .amt{font-family:var(--serif);font-size:84px;line-height:1;color:#F6F1E9;margin:6px 0 18px}
-.offer ul{list-style:none;padding:0;margin:0 auto 34px;max-width:36ch;text-align:left}
-.offer li{padding:10px 0 10px 28px;position:relative;border-top:1px solid var(--line);font-size:16.5px}
-.offer li:before{content:'';position:absolute;left:0;top:22px;width:12px;height:1px;background:var(--brass)}
-.offer small{display:block;margin-top:22px;color:var(--ash);font-size:14px}
+.steps li{counter-increment:s;position:relative;padding:0 0 44px 68px}
+.steps li:before{content:'0' counter(s);position:absolute;left:0;top:-6px;font-family:var(--serif);font-size:32px;color:var(--brass)}
+.steps strong{display:block;font-size:21px;margin:0 0 8px}
+.steps p{margin:0;color:var(--soft)}
+.bio img{display:block;width:150px;height:150px;border-radius:50%;object-fit:cover;object-position:50% 30%;border:1px solid var(--brass);margin:0 0 36px}
+.offer{border:1px solid var(--brass);padding:64px 32px;text-align:center}
+.offer .amt{font-family:var(--serif);font-size:88px;line-height:1;color:#F6F1E9;margin:0 0 32px}
+.offer ul{list-style:none;padding:0;margin:0 auto 44px;max-width:34ch;text-align:left}
+.offer li{padding:14px 0 14px 28px;position:relative;border-top:1px solid var(--line)}
+.offer li:before{content:'';position:absolute;left:0;top:30px;width:12px;height:1px;background:var(--brass)}
+.offer small{display:block;margin-top:28px;color:var(--soft);font-size:15px}
 .offer small a{color:var(--brass-soft)}
 .stop{text-align:center}
-.stop h2{max-width:18ch;margin-left:auto;margin-right:auto}
-.stop p{max-width:36ch;margin:0 auto 32px;color:var(--ash)}
-.stop .btns{display:flex;flex-direction:column;align-items:center;gap:14px}
-details{border-bottom:1px solid var(--line);padding:20px 0}
+.stop h2{max-width:17ch;margin-left:auto;margin-right:auto}
+.stop .btns{display:flex;flex-direction:column;align-items:center;gap:16px;margin-top:44px}
+details{border-bottom:1px solid var(--line);padding:24px 0}
 summary{cursor:pointer;font-weight:500;color:#F6F1E9;list-style:none}
 summary::-webkit-details-marker{display:none}
 summary:after{content:'+';float:right;color:var(--brass)}
 details[open] summary:after{content:'\2212'}
-details p{margin:12px 0 0;color:var(--ash)}
-footer{margin-top:110px;padding:36px 0 48px;border-top:1px solid var(--line);text-align:center;font-size:13px;color:var(--ash);letter-spacing:.04em}
+details p{margin:14px 0 0;color:var(--soft)}
+footer{margin-top:130px;padding:40px 0 56px;border-top:1px solid var(--line);text-align:center;font-size:13px;color:var(--soft);letter-spacing:.04em}
 footer a{color:inherit}
 </style>
 </head>
@@ -89,46 +85,38 @@ footer a{color:inherit}
 
 <header>
   <div class="wrap">
-    <p class="eyebrow">Que Athena · Date With Her Debrief</p>
-    <div class="scene">
-      <p>Thursday night. A rooftop bar. Two hours went by like twenty minutes. She laughed at your stories, touched your arm, and said, "We should do this again."</p>
-      <p>You texted her the next afternoon. Six hours later:</p>
-      <span class="txt">Haha yes!! This week is crazy though 😅</span>
-      <p>Now you're reading it for the fourth time.</p>
-    </div>
+    <p class="eyebrow">Date With Her Debrief</p>
+    <p class="setup">Great first date. You texted her the next day. Six hours later:</p>
+    <div class="phone"><small>Her</small><span class="bubble">Haha yes!! This week is crazy though 😅</span></div>
     <h1>Is that a yes, a no, <em>or a test?</em></h1>
-    <p class="lede">Walk me through the date. Within 24 hours, you'll get a mature woman's honest read on what she meant and exactly what to do next.</p>
+    <p class="lede">Walk me through the date. Within 24 hours, a mature woman tells you what she meant and what to do next.</p>
     <a class="btn" href="#book">Get my debrief · $67</a>
   </div>
 </header>
 
 <main>
   <section class="wrap">
-    <p class="eyebrow">You know this feeling</p>
-    <h2>You're good at reading people. <em>Except her.</em></h2>
+    <p class="eyebrow">Sound familiar?</p>
+    <h2>Good date. <em>Mixed signals.</em></h2>
     <ul class="marks">
-      <li>The date felt great, and her texts since then feel lukewarm.</li>
-      <li>She says yes to a second date but can't seem to land on a day.</li>
-      <li>You can't tell if she's interested or just being polite.</li>
-      <li>You don't know if she's dating for marriage or keeping her options open.</li>
-      <li>You're about to send a text you might regret, or pull back when you didn't mean to.</li>
+      <li>Her texts went lukewarm after a great night.</li>
+      <li>She says yes to a second date but never lands on a day.</li>
+      <li>You can't tell if she's interested or being polite.</li>
+      <li>You don't know if she wants marriage or options.</li>
     </ul>
-    <hr class="rule">
-    <p>Your boys will tell you what <strong>they'd</strong> do. Your sister will tell you to "just be yourself." Neither one can tell you what <strong>she</strong> meant.</p>
-    <p>That takes a woman. One who's been on the other side of that text, and who'll tell you the truth even when it's not what you were hoping to hear.</p>
+    <p>Your boys will tell you what <strong>they'd</strong> do. Only a woman can tell you what <strong>she</strong> meant.</p>
   </section>
 
   <div class="band">
     <div class="wrap">
-      <p class="eyebrow">Why her signals feel so mixed</p>
+      <p class="eyebrow">Why her signals feel mixed</p>
       <p class="pull">Modern dating has changed. What men want and what women want hasn't.</p>
-      <p>A man is built to lead, to provide, to protect, and to be respected for it. A woman is built to feel safe enough to soften, and to be pursued by a man who's sure of what he wants.</p>
+      <p>You're built to lead, provide and protect, and to be respected for it. She's built to soften once she feels safe with a man who's sure.</p>
       <div class="two">
-        <div><h3>What you want</h3><p>To know where you stand. To be chosen. To lead without wondering if she'll follow.</p></div>
-        <div><h3>What she wants</h3><p>To feel safe, pursued and certain about your intentions before she opens up.</p></div>
+        <div><h3>What you want</h3><p>To know where you stand, and to lead without wondering if she'll follow.</p></div>
+        <div><h3>What she wants</h3><p>To feel safe, pursued and certain of your intentions before she opens up.</p></div>
       </div>
-      <p>When those two meet, it's easy. When they miss, you get what looks like mixed signals. The apps trained everyone to keep options open and guards up, so most of what confuses you about her is a woman testing whether you're safe to choose.</p>
-      <p><strong>Once you can see that, you know what to do.</strong></p>
+      <p>Most of what confuses you is her testing whether you're safe to choose. <strong>Once you see it, you know what to do.</strong></p>
     </div>
   </div>
 
@@ -136,24 +124,20 @@ footer a{color:inherit}
     <p class="eyebrow">How it works</p>
     <h2>Three steps. <em>One clear answer.</em></h2>
     <ol class="steps">
-      <li><strong>Walk me through it</strong><p>Answer a few focused questions about the date, then record a voice memo or write it out. Give me the facts: who planned it, what was said, what happened after.</p></li>
-      <li><strong>I read the date</strong><p>I listen to every word and look at what she did, what her signals mean, and how you came across to her.</p></li>
-      <li><strong>You get my voice note within 24 hours</strong><p>An honest, clear read and your next move: what to text, when to plan, or when to walk away. Monday to Friday, plus one follow-up question.</p></li>
+      <li><strong>Walk me through it</strong><p>A few focused questions, then a voice memo or written recap. Facts first.</p></li>
+      <li><strong>I read the date</strong><p>What she did, what it means, and how you came across to her.</p></li>
+      <li><strong>My voice note within 24 hours</strong><p>Your next move: what to text, when to plan, or when to walk away.</p></li>
     </ol>
   </section>
 
   <div class="band">
-    <div class="wrap">
+    <div class="wrap bio">
       <p class="eyebrow">Who's reading your date</p>
-      <div class="bio">
-        <img src="que-portrait.jpg" alt="Que Athena" width="120" height="120">
-        <div>
-          <h2>I'm Que Athena.</h2>
-          <p>I was married for eight and a half years to a man I never truly felt connected to. We weren't bad people. We just didn't understand what was happening between us on a primal level: what he needed to feel like a man with me, and what I needed to feel like a woman with him.</p>
-          <p>I've spent every year since studying male and female dynamics and the patterns that repeat in dating, until I could see clearly what men want, what women want, and what keeps them apart.</p>
-          <p>Today I'm a marriage-minded dating mentor and the host of Dating by Dessert, a dinner for vetted singles. I'll be honest and clear with you, because a man deserves to know where he stands.</p>
-        </div>
-      </div>
+      <img src="que-portrait.jpg" alt="Que Athena" width="150" height="150">
+      <h2>I'm Que Athena.</h2>
+      <p>I was married for eight and a half years to a man I never truly felt connected to. Neither of us understood what was happening between us on a primal level.</p>
+      <p>I've spent every year since studying male and female dynamics, until I could see clearly what men want, what women want, and what keeps them apart.</p>
+      <p>Today I'm a marriage-minded dating mentor and the host of Dating by Dessert. I'll be honest and clear with you, because a man deserves to know where he stands.</p>
     </div>
   </div>
 
@@ -162,10 +146,9 @@ footer a{color:inherit}
       <p class="eyebrow">Date With Her Debrief</p>
       <p class="amt">$67</p>
       <ul>
-        <li>One date, one woman or one moment, read by a woman</li>
+        <li>One date, one woman or one moment, read by a mature woman</li>
         <li>My voice note back within 24 hours, Monday to Friday</li>
-        <li>What her actions meant, and how you came across</li>
-        <li>Your next move, in plain words</li>
+        <li>What her actions meant, and your next move</li>
         <li>One follow-up question after you listen</li>
       </ul>
       <a class="btn" href="https://api.leadconnectorhq.com/widget/form/qYBSD1bHjTi7ZW1DB2yf">Book my debrief</a>
@@ -176,7 +159,6 @@ footer a{color:inherit}
   <section class="wrap stop">
     <p class="eyebrow">Stop guessing</p>
     <h2>If you don't know what her actions mean, <em>ask a woman who'll tell you honestly.</em></h2>
-    <p>One date, read clearly, saves you weeks of wondering.</p>
     <div class="btns">
       <a class="btn" href="https://api.leadconnectorhq.com/widget/form/qYBSD1bHjTi7ZW1DB2yf">Get my debrief · $67</a>
       <a class="btn ghost" href="https://nextseasonher.com/dating-by-dessert.html?utm_source=queathena&amp;utm_medium=debrief&amp;utm_campaign=dessert#waitlist">Join the Dating by Dessert waitlist</a>
@@ -185,11 +167,9 @@ footer a{color:inherit}
 
   <section class="wrap">
     <p class="eyebrow">Questions</p>
-    <details><summary>Does it have to be a date?</summary><p>No. It can be one date, one woman or one moment: a text thread, a mixed signal, a conversation you keep replaying.</p></details>
-    <details><summary>Do I have to record a voice memo?</summary><p>No. A written walk-through works. A voice memo gives me more to read from, like your tone and what you noticed in the moment.</p></details>
-    <details><summary>Will you just tell me what I want to hear?</summary><p>No. You'll get an honest read, including when she's not interested or when something you did cost you. That's the point.</p></details>
+    <details><summary>Does it have to be a date?</summary><p>No. One date, one woman or one moment: a text thread, a mixed signal, a conversation you keep replaying.</p></details>
+    <details><summary>Will you just tell me what I want to hear?</summary><p>No. You'll get an honest read, including when she's not interested or when something you did cost you.</p></details>
     <details><summary>When will I hear back?</summary><p>Within 24 hours, Monday to Friday. Send it on a Saturday and you'll hear from me by Monday.</p></details>
-    <details><summary>Is this therapy?</summary><p>I'm a mentor. Our work is how you date: what you see, what you choose and what you do next.</p></details>
   </section>
 </main>
 
